@@ -20,7 +20,7 @@ ANALYZE_SCORE=0
 _load_packages() {
     local file="$1"
     [[ -f "$file" ]] || return
-    grep -v '^\s*#' "$file" | grep -v '^\s*$' | tr -d '[:space:]' | while read -r pkg; do
+    grep -v '^\s*#' "$file" | grep -v '^\s*$' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | while read -r pkg; do
         [[ -n "$pkg" ]] && echo "$pkg"
     done
 }
