@@ -33,6 +33,7 @@ source "${PROJECT_ROOT}/modules/utils.sh"
 source "${PROJECT_ROOT}/modules/adb.sh"
 source "${PROJECT_ROOT}/modules/device.sh"
 source "${PROJECT_ROOT}/modules/analyze.sh"
+source "${PROJECT_ROOT}/modules/debloat.sh"
 source "${PROJECT_ROOT}/modules/backup.sh"
 source "${PROJECT_ROOT}/modules/menu.sh"
 
