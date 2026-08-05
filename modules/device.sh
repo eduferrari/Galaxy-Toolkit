@@ -83,7 +83,8 @@ _detect_identity() {
     fi
 
     # Check if Samsung
-    local brand_lower="${DEVICE_BRAND,,}"
+    local brand_lower
+    brand_lower="$(echo "$DEVICE_BRAND" | tr "[:upper:]" "[:lower:]")"
     if [[ "$brand_lower" == "samsung" ]]; then
         DEVICE_IS_SAMSUNG=true
     else
@@ -183,7 +184,8 @@ _detect_hardware() {
 
 # Find model-specific package config file.
 _detect_packages_conf() {
-    local model_lower="${DEVICE_MODEL,,}"  # e.g. sm-x205
+    local model_lower
+    model_lower="$(echo "$DEVICE_MODEL" | tr "[:upper:]" "[:lower:]")"  # e.g. sm-x205
     local conf_file="${PROJECT_ROOT}/${DIR_CONFIG}/packages-${model_lower}.conf"
 
     if [[ -f "$conf_file" ]]; then

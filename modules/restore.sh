@@ -79,7 +79,7 @@ restore_packages() {
     echo
     echo -ne "  ${CLR_YELLOW}Restore all? [y/N]:${CLR_RESET} "
     read -r confirm
-    [[ "${confirm,,}" != "y" ]] && { print_warn "Cancelled"; return 0; }
+    [[ "$(echo "$confirm" | tr "[:upper:]" "[:lower:]")" != "y" ]] && { print_warn "Cancelled"; return 0; }
 
     echo
     local restored=0 failed=0
@@ -106,7 +106,7 @@ restore_packages() {
         echo
         echo -ne "  ${CLR_YELLOW}Reboot device? [y/N]:${CLR_RESET} "
         read -r reboot_confirm
-        [[ "${reboot_confirm,,}" == "y" ]] && adb_shell reboot && print_ok "Rebooting..."
+        [[ "$(echo "$reboot_confirm" | tr "[:upper:]" "[:lower:]")" == "y" ]] && adb_shell reboot && print_ok "Rebooting..."
     fi
 
     return 0

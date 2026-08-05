@@ -58,14 +58,10 @@ _analyze_bloatware() {
     fi
 
     # Remove duplicates
-    local -A seen=()
     local -a unique_packages=()
-    for pkg in "${target_packages[@]}"; do
-        if [[ -z "${seen[$pkg]:-}" ]]; then
-            seen[$pkg]=1
-            unique_packages+=("$pkg")
-        fi
-    done
+    while IFS= read -r pkg; do
+        [[ -n "$pkg" ]] && unique_packages+=("$pkg")
+    done < <(printf '%s\n' "${target_packages[@]}" | sort -u)
 
     # Check which are installed
     local installed_packages

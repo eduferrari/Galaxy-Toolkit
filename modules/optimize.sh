@@ -137,7 +137,7 @@ optimize_full() {
 
     echo -ne "  ${CLR_YELLOW}Apply all optimizations? [y/N]:${CLR_RESET} "
     read -r confirm
-    if [[ "${confirm,,}" != "y" ]]; then
+    if [[ "$(echo "$confirm" | tr "[:upper:]" "[:lower:]")" != "y" ]]; then
         print_warn "Cancelled"
         return 0
     fi
@@ -196,7 +196,7 @@ optimize_interactive() {
     OPTIMIZE_APPLIED=0
     OPTIMIZE_SKIPPED=0
 
-    if [[ "${selection,,}" == "a" ]]; then
+    if [[ "$(echo "$selection" | tr "[:upper:]" "[:lower:]")" == "a" ]]; then
         _optimize_animations
         _optimize_background_limit
         _optimize_aod
