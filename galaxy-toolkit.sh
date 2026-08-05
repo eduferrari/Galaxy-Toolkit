@@ -36,6 +36,8 @@ source "${PROJECT_ROOT}/modules/analyze.sh"
 source "${PROJECT_ROOT}/modules/debloat.sh"
 source "${PROJECT_ROOT}/modules/optimize.sh"
 source "${PROJECT_ROOT}/modules/backup.sh"
+source "${PROJECT_ROOT}/modules/restore.sh"
+source "${PROJECT_ROOT}/modules/report.sh"
 source "${PROJECT_ROOT}/modules/menu.sh"
 
 # ─── Main ────────────────────────────────────────
