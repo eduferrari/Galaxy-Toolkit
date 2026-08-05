@@ -87,7 +87,7 @@ debloat_run() {
     echo -ne "  ${CLR_YELLOW}Continue? [y/N]:${CLR_RESET} "
     read -r confirm
 
-    if [[ "${confirm,,}" != "y" ]]; then
+    if [[ "$(echo "$confirm" | tr "[:upper:]" "[:lower:]")" != "y" ]]; then
         log_info "Debloat cancelled by user"
         print_warn "Debloat cancelled"
         return 0
@@ -127,7 +127,7 @@ debloat_run() {
         echo -ne "\n  ${CLR_YELLOW}Reboot device now? [y/N]:${CLR_RESET} "
         read -r reboot_confirm
 
-        if [[ "${reboot_confirm,,}" == "y" ]]; then
+        if [[ "$(echo "$reboot_confirm" | tr "[:upper:]" "[:lower:]")" == "y" ]]; then
             log_info "Rebooting device..."
             adb_shell reboot
             print_ok "Rebooting..."
@@ -170,7 +170,7 @@ debloat_interactive() {
 
     local -a selected_packages=()
 
-    if [[ "${selection,,}" == "a" ]]; then
+    if [[ "$(echo "$selection" | tr "[:upper:]" "[:lower:]")" == "a" ]]; then
         selected_packages=("${ANALYZE_BLOAT_PACKAGES[@]}")
     else
         IFS=',' read -ra indices <<< "$selection"
@@ -194,7 +194,7 @@ debloat_interactive() {
     echo -ne "  ${CLR_YELLOW}Continue? [y/N]:${CLR_RESET} "
     read -r confirm
 
-    if [[ "${confirm,,}" != "y" ]]; then
+    if [[ "$(echo "$confirm" | tr "[:upper:]" "[:lower:]")" != "y" ]]; then
         print_warn "Cancelled"
         return 0
     fi
