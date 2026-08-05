@@ -39,7 +39,8 @@ menu_main() {
 # Show device information
 menu_device_info() {
     echo
-    device_detect
+    device_detect || { print_fail "Could not refresh device info"; return; }
+    device_print_summary
 }
 
 # Placeholder for unimplemented features

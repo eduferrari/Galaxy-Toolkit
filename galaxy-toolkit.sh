@@ -53,6 +53,7 @@ main() {
 
     # Step 3: Initial device detection
     device_detect || die "Could not detect device. Aborting."
+    device_print_short
 
     echo
     echo -ne "  Press Enter to continue to the menu..."
