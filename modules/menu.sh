@@ -21,7 +21,7 @@ menu_main() {
         case "$choice" in
             1) menu_device_info ;;
             2) menu_not_implemented "Analyze Device" ;;
-            3) menu_not_implemented "Backup" ;;
+            3) menu_backup ;;
             4) menu_not_implemented "Debloat" ;;
             5) menu_not_implemented "Optimize" ;;
             6) menu_not_implemented "Restore" ;;
@@ -41,6 +41,26 @@ menu_device_info() {
     echo
     device_detect || { print_fail "Could not refresh device info"; return; }
     device_print_summary
+}
+
+# Backup submenu
+menu_backup() {
+    echo
+    echo -e "  ${CLR_BOLD}Backup${CLR_RESET}"
+    echo
+    echo -e "  ${CLR_WHITE}[1]${CLR_RESET} Create full backup"
+    echo -e "  ${CLR_WHITE}[2]${CLR_RESET} List existing backups"
+    echo -e "  ${CLR_WHITE}[0]${CLR_RESET} Back"
+    echo
+    echo -ne "  Select: "
+    read -r choice
+
+    case "$choice" in
+        1) backup_full ;;
+        2) backup_list ;;
+        0) return ;;
+        *) print_warn "Invalid option" ;;
+    esac
 }
 
 # Placeholder for unimplemented features
