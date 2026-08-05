@@ -59,9 +59,16 @@ _analyze_bloatware() {
 
     # Remove duplicates
     local -a unique_packages=()
-    while IFS= read -r pkg; do
-        [[ -n "$pkg" ]] && unique_packages+=("$pkg")
-    done < <(printf '%s\n' "${target_packages[@]}" | sort -u)
+    if [[ ${#target_packages[@]} -gt 0 ]]; then
+        while IFS= read -r pkg; do
+            [[ -n "$pkg" ]] && unique_packages+=("$pkg")
+        done < <(printf '%s\n' "${target_packages[@]}" | sort -u)
+    fi
+
+    if [[ ${#unique_packages[@]} -eq 0 ]]; then
+        print_ok "No bloatware packages configured"
+        return
+    fi
 
     # Check which are installed
     local installed_packages
