@@ -1,22 +1,60 @@
-# Galaxy Toolkit
+# Samsung Galaxy Toolkit
 
-O **Galaxy Toolkit** é uma ferramenta de linha de comando (CLI) desenvolvida em Bash para análise, otimização e gerenciamento de dispositivos Samsung Galaxy utilizando o Android Debug Bridge (ADB).
+A modular Bash tool for managing Samsung Galaxy devices via ADB.  
+Debloat, optimize, backup, and generate reports — safely.
 
-O projeto foi criado com foco em oferecer uma forma segura e organizada de melhorar o desempenho de dispositivos Android sem a necessidade de root, por meio de funcionalidades como análise do sistema, backup, debloat seguro, otimizações e restauração de aplicativos removidos.
+## Requirements
 
-Com uma arquitetura modular e extensível, o Galaxy Toolkit foi projetado para evoluir gradualmente, suportando diferentes modelos de dispositivos Samsung e versões do Android. Seu objetivo é fornecer uma experiência semelhante a uma ferramenta profissional de manutenção, permitindo que desenvolvedores e usuários avançados realizem diagnósticos, gerenciem aplicativos pré-instalados, gerem relatórios detalhados e executem otimizações de forma controlada e reversível.
+- Bash 4+
+- [ADB (Android Debug Bridge)](https://developer.android.com/tools/releases/platform-tools)
+- A Samsung Galaxy device with USB Debugging enabled
 
-Entre os principais recursos planejados estão:
+## Quick Start
 
-* Detecção automática do dispositivo e da versão do Android.
-* Análise de CPU, memória, armazenamento e bateria.
-* Backup das configurações e dos aplicativos instalados.
-* Debloat seguro utilizando ADB, sem necessidade de root.
-* Restauração completa dos aplicativos removidos.
-* Geração de relatórios em HTML, JSON e texto.
-* Sistema de logs detalhados.
-* Arquitetura modular para facilitar manutenção e expansão.
+```bash
+git clone https://github.com/eduferrari/Galaxy-Toolkit.git
+cd galaxy-toolkit
+chmod +x galaxy-toolkit.sh
+./galaxy-toolkit.sh
+```
 
-Embora o foco inicial seja o **Samsung Galaxy Tab A8 (SM-X205)**, a ferramenta foi concebida para se tornar compatível com diversos dispositivos Samsung Galaxy e, futuramente, com outros fabricantes Android.
+## Install globally (optional)
 
-O Galaxy Toolkit prioriza segurança, reversibilidade e facilidade de uso, servindo como uma solução open source para manutenção e otimização de dispositivos Android.
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+Then run from anywhere:
+
+```bash
+galaxy-toolkit
+```
+
+## Project Structure
+
+```
+galaxy-toolkit/
+├── galaxy-toolkit.sh    # Entry point
+├── config/              # Package lists and settings
+├── modules/             # Modular source files
+├── backups/             # Device backups
+├── logs/                # Daily log files
+├── reports/             # Generated reports
+└── tmp/                 # Temporary files
+```
+
+## Roadmap
+
+- [x] Project structure, menu, logs, ADB detection
+- [ ] Full device detection
+- [ ] Backup system
+- [ ] Performance analysis
+- [ ] Safe debloat
+- [ ] Optimizations
+- [ ] HTML/TXT/JSON reports
+- [ ] Tests and documentation
+
+## License
+
+MIT
