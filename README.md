@@ -1,146 +1,146 @@
 # 🌌 Galaxy Toolkit
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/Licença-MIT-blue.svg)](LICENSE)
 [![Bash](https://img.shields.io/badge/Shell-Bash-green.svg)](https://www.gnu.org/software/bash/)
-[![Platform](https://img.shields.io/badge/Platform-Samsung%20Galaxy-blueviolet.svg)]()
+[![Platform](https://img.shields.io/badge/Plataforma-Samsung%20Galaxy-blueviolet.svg)]()
 
-A modular Bash toolkit for managing Samsung Galaxy devices via ADB. Debloat, optimize, backup, restore, and generate detailed device reports — all from your terminal.
+Toolkit modular em Bash para gerenciamento de dispositivos Samsung Galaxy via ADB. Remova bloatware, otimize desempenho, faça backup, restaure pacotes e gere relatórios detalhados — tudo pelo terminal.
 
 ---
 
-## ✨ Features
+## ✨ Funcionalidades
 
-| Feature | Description |
-|---------|-------------|
-| **Device Detection** | Reads 20+ properties: model, Android/One UI version, battery health, storage, RAM, screen, CPU |
-| **Analysis** | Health score (0–100), bloatware scan, memory/storage pressure, running services count |
-| **Debloat** | Safe removal via `pm uninstall -k --user 0` — reversible, keeps app data. Full or interactive mode |
-| **Optimize** | Reduce animations, limit background processes, disable AOD, trim cache, disable telemetry |
-| **Backup** | Timestamped snapshots: packages, settings (system/secure/global), battery stats, device info |
-| **Restore** | Re-installs previously removed packages from backup via `cmd package install-existing` |
-| **Reports** | Generates HTML (dark theme), JSON, and TXT reports with device state and action summaries |
+| Funcionalidade | Descrição |
+|----------------|-----------|
+| **Detecção de Dispositivo** | Lê 20+ propriedades: modelo, versão Android/One UI, saúde da bateria, armazenamento, RAM, tela, CPU |
+| **Análise** | Score de saúde (0–100), varredura de bloatware, pressão de memória/armazenamento, contagem de serviços ativos |
+| **Debloat** | Remoção segura via `pm uninstall -k --user 0` — reversível, mantém dados. Modo completo ou interativo |
+| **Otimização** | Reduz animações, limita processos em segundo plano, desativa AOD, limpa cache, desativa telemetria |
+| **Backup** | Snapshots com timestamp: pacotes, configurações (system/secure/global), bateria, info do dispositivo |
+| **Restauração** | Reinstala pacotes removidos anteriormente via `cmd package install-existing` |
+| **Relatórios** | Gera relatórios em HTML (tema escuro), JSON e TXT com estado do dispositivo e resumo de ações |
 
-## 📋 Requirements
+## 📋 Requisitos
 
-- **ADB** installed and in `$PATH` (or set `ADB_PATH` in `config/settings.conf`)
-- **USB Debugging** enabled on the Samsung Galaxy device
+- **ADB** instalado e no `$PATH` (ou defina `ADB_PATH` em `config/settings.conf`)
+- **Depuração USB** habilitada no dispositivo Samsung Galaxy
 - Bash 4.0+
 - Linux / macOS / WSL
 
-## 🚀 Quick Start
+## 🚀 Início Rápido
 
 ```bash
-# Clone the repository
+# Clone o repositório
 git clone https://github.com/eduferrari/Galaxy-Toolkit.git
 cd Galaxy-Toolkit
 
-# Make executable
+# Torne executável
 chmod +x galaxy-toolkit.sh
 
-# Connect your Samsung device via USB and run
+# Conecte seu dispositivo Samsung via USB e execute
 ./galaxy-toolkit.sh
 ```
 
-Or use the installer:
+Ou use o instalador para acesso global:
 
 ```bash
 chmod +x install.sh
 ./install.sh
-galaxy-toolkit   # run from anywhere
+galaxy-toolkit   # execute de qualquer diretório
 ```
 
-## 📁 Project Structure
+## 📁 Estrutura do Projeto
 
 ```
 galaxy-toolkit/
-├── galaxy-toolkit.sh          # Entry point
-├── install.sh / uninstall.sh  # System-wide install/remove
-├── VERSION                    # Semantic version (1.0.0)
+├── galaxy-toolkit.sh          # Ponto de entrada
+├── install.sh / uninstall.sh  # Instalação/remoção global
+├── VERSION                    # Versão semântica (1.0.0)
 ├── config/
-│   ├── colors.conf            # Terminal color definitions
-│   ├── settings.conf          # ADB path, directories, defaults
-│   ├── packages-common.conf   # Bloatware list (all Samsung devices)
-│   └── packages-sm-x205.conf  # Model-specific bloatware (Tab A9)
+│   ├── colors.conf            # Definições de cores do terminal
+│   ├── settings.conf          # Caminho do ADB, diretórios, padrões
+│   ├── packages-common.conf   # Lista de bloatware (todos os Samsung)
+│   └── packages-sm-x205.conf  # Bloatware específico do modelo (Tab A9)
 ├── modules/
-│   ├── logger.sh              # Daily log files
-│   ├── utils.sh               # Print helpers (print_ok, print_kv, etc.)
-│   ├── adb.sh                 # ADB wrapper (detection, getprop, shell)
-│   ├── device.sh              # Device detection (20+ properties)
-│   ├── analyze.sh             # Performance analysis & health score
-│   ├── backup.sh              # Backup system
-│   ├── debloat.sh             # Safe package removal
-│   ├── optimize.sh            # System optimizations
-│   ├── restore.sh             # Package restoration
-│   ├── report.sh              # HTML/TXT/JSON reports
-│   └── menu.sh                # Interactive TUI menu
-├── backups/                   # Timestamped backup snapshots
-├── logs/                      # Daily log files
-├── reports/                   # Generated reports
-└── tmp/                       # Temporary files
+│   ├── logger.sh              # Logs diários
+│   ├── utils.sh               # Helpers de impressão (print_ok, print_kv, etc.)
+│   ├── adb.sh                 # Wrapper ADB (detecção, getprop, shell)
+│   ├── device.sh              # Detecção de dispositivo (20+ propriedades)
+│   ├── analyze.sh             # Análise de desempenho e score de saúde
+│   ├── backup.sh              # Sistema de backup
+│   ├── debloat.sh             # Remoção segura de pacotes
+│   ├── optimize.sh            # Otimizações do sistema
+│   ├── restore.sh             # Restauração de pacotes
+│   ├── report.sh              # Relatórios HTML/TXT/JSON
+│   └── menu.sh                # Menu interativo (TUI)
+├── backups/                   # Snapshots de backup com timestamp
+├── logs/                      # Arquivos de log diários
+├── reports/                   # Relatórios gerados
+└── tmp/                       # Arquivos temporários
 ```
 
-## 🎮 Usage
+## 🎮 Uso
 
-The toolkit provides an interactive menu:
+O toolkit oferece um menu interativo:
 
 ```
   ╔══════════════════════════════════════╗
   ║       Samsung Galaxy Toolkit        ║
   ╚══════════════════════════════════════╝
 
-  [1] Device Information
-  [2] Analyze Device
+  [1] Informações do Dispositivo
+  [2] Analisar Dispositivo
   [3] Backup
   [4] Debloat
-  [5] Optimize
-  [6] Restore
-  [7] Generate Report
-  [0] Exit
+  [5] Otimizar
+  [6] Restaurar
+  [7] Gerar Relatório
+  [0] Sair
 ```
 
-### Debloat (Safe)
+### Debloat (Seguro)
 
-All removals use `pm uninstall -k --user 0`, which:
-- Removes the app **only for the current user** (not system-wide)
-- **Keeps app data** on disk
-- Is **fully reversible** via the Restore option or factory reset
+Todas as remoções utilizam `pm uninstall -k --user 0`, que:
+- Remove o app **apenas para o usuário atual** (não altera o sistema)
+- **Mantém os dados** do app no disco
+- É **totalmente reversível** pela opção Restaurar ou reset de fábrica
 
-A backup is **automatically created** before every debloat operation.
+Um backup é **criado automaticamente** antes de cada operação de debloat.
 
-### Adding Custom Package Lists
+### Adicionando Listas de Pacotes Personalizadas
 
-Create a file in `config/` following the naming pattern:
+Crie um arquivo em `config/` seguindo o padrão de nomenclatura:
 
 ```
-config/packages-<model>.conf
+config/packages-<modelo>.conf
 ```
 
-Where `<model>` is the lowercase output of `adb shell getprop ro.product.model` (e.g., `sm-x205`, `sm-s928b`).
+Onde `<modelo>` é a saída em minúsculas de `adb shell getprop ro.product.model` (ex.: `sm-x205`, `sm-s928b`).
 
-Format — one package per line, comments with `#`:
+Formato — um pacote por linha, comentários com `#`:
 
 ```conf
-# Samsung Camera extras
+# Extras da câmera Samsung
 com.samsung.android.cameralite
 com.samsung.android.cameramcfservice
 ```
 
-## 📊 Reports
+## 📊 Relatórios
 
-Reports are saved to `reports/` in three formats:
+Os relatórios são salvos em `reports/` em três formatos:
 
-- **HTML** — dark-themed dashboard with health score, device info grid, and action summary
-- **JSON** — structured data for automation or integration
-- **TXT** — plain-text aligned format for quick reference
+- **HTML** — dashboard com tema escuro, score de saúde colorido, grid de informações e resumo de ações
+- **JSON** — dados estruturados para automação ou integração com outras ferramentas
+- **TXT** — formato texto alinhado para consulta rápida
 
-## 🔒 Safety
+## 🔒 Segurança
 
-- No root required — all operations use standard ADB user commands
-- Automatic backup before debloat and optimization
-- All changes are reversible
-- Samsung brand validation with warnings for non-Samsung devices
-- Strict Bash mode (`set -euo pipefail`)
+- Não requer root — todas as operações usam comandos ADB padrão de usuário
+- Backup automático antes de debloat e otimização
+- Todas as alterações são reversíveis
+- Validação da marca Samsung com aviso para dispositivos não-Samsung
+- Modo estrito do Bash (`set -euo pipefail`)
 
-## 📄 License
+## 📄 Licença
 
-[MIT](LICENSE) — use it, modify it, share it.
+[MIT](LICENSE) — use, modifique e compartilhe livremente.
