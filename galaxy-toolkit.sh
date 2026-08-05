@@ -9,7 +9,7 @@
 #
 # Usage: ./galaxy-toolkit.sh [--debug]
 
-set -euo pipefail
+set -eo pipefail
 
 # ─── Resolve project root ───────────────────────
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
