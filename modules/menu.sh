@@ -20,7 +20,7 @@ menu_main() {
 
         case "$choice" in
             1) menu_device_info ;;
-            2) menu_not_implemented "Analyze Device" ;;
+            2) analyze_full ;;
             3) menu_backup ;;
             4) menu_not_implemented "Debloat" ;;
             5) menu_not_implemented "Optimize" ;;
