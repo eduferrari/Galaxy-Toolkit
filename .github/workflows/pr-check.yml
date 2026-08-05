@@ -1,0 +1,51 @@
+name: Validar PR
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  validar-origem:
+    name: Verificar branch de origem
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Bloquear PRs que não vêm de develop
+        if: github.head_ref != 'develop'
+        run: |
+          echo "❌ PRs para main só são permitidos a partir da branch develop."
+          echo "   Branch de origem: ${{ github.head_ref }}"
+          echo ""
+          echo "   Fluxo correto:"
+          echo "   feature/* → develop → main"
+          exit 1
+
+      - name: PR válido
+        if: github.head_ref == 'develop'
+        run: echo "✅ PR de develop → main. Permitido."
+
+  validar-scripts:
+    name: Validar scripts Bash
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar sintaxe dos scripts
+        run: |
+          echo "Verificando sintaxe dos scripts..."
+          errors=0
+          for script in galaxy-toolkit.sh install.sh uninstall.sh modules/*.sh; do
+            if bash -n "$script" 2>&1; then
+              echo "  ✅ $script"
+            else
+              echo "  ❌ $script"
+              errors=$((errors + 1))
+            fi
+          done
+          if [ $errors -gt 0 ]; then
+            echo "❌ $errors script(s) com erro de sintaxe"
+            exit 1
+          fi
+          echo "✅ Todos os scripts válidos"

@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Criar Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ler versão
+        id: version
+        run: echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Criar arquivo zip
+        run: |
+          zip -r "galaxy-toolkit-${{ steps.version.outputs.version }}.zip" \
+            galaxy-toolkit.sh install.sh uninstall.sh VERSION LICENSE README.md \
+            config/ modules/ \
+            --exclude '*.git*'
+
+      - name: Criar arquivo tar.gz
+        run: |
+          tar -czf "galaxy-toolkit-${{ steps.version.outputs.version }}.tar.gz" \
+            galaxy-toolkit.sh install.sh uninstall.sh VERSION LICENSE README.md \
+            config/ modules/
+
+      - name: Gerar changelog
+        id: changelog
+        run: |
+          # Pega commits desde a última tag (ou todos se primeira release)
+          PREV_TAG=$(git tag --sort=-v:refname | head -2 | tail -1 || echo "")
+          if [ -n "$PREV_TAG" ] && [ "$PREV_TAG" != "${{ github.ref_name }}" ]; then
+            CHANGES=$(git log "${PREV_TAG}..HEAD" --pretty=format:"- %s" --no-merges)
+          else
+            CHANGES=$(git log --pretty=format:"- %s" --no-merges)
+          fi
+          echo "changes<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$CHANGES" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Criar Release no GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Galaxy Toolkit v${{ steps.version.outputs.version }}"
+          body: |
+            ## 🌌 Galaxy Toolkit v${{ steps.version.outputs.version }}
+
+            ### Alterações
+            ${{ steps.changelog.outputs.changes }}
+
+            ### Instalação
+            ```bash
+            # Baixe e extraia
+            tar -xzf galaxy-toolkit-${{ steps.version.outputs.version }}.tar.gz
+            chmod +x galaxy-toolkit.sh
+            ./galaxy-toolkit.sh
+            ```
+          files: |
+            galaxy-toolkit-${{ steps.version.outputs.version }}.zip
+            galaxy-toolkit-${{ steps.version.outputs.version }}.tar.gz
+          draft: false
+          prerelease: false
