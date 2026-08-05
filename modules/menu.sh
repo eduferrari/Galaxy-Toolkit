@@ -22,7 +22,7 @@ menu_main() {
             1) menu_device_info ;;
             2) analyze_full ;;
             3) menu_backup ;;
-            4) menu_not_implemented "Debloat" ;;
+            4) menu_debloat ;;
             5) menu_not_implemented "Optimize" ;;
             6) menu_not_implemented "Restore" ;;
             7) menu_not_implemented "Generate Report" ;;
@@ -41,6 +41,26 @@ menu_device_info() {
     echo
     device_detect || { print_fail "Could not refresh device info"; return; }
     device_print_summary
+}
+
+# Debloat submenu
+menu_debloat() {
+    echo
+    echo -e "  ${CLR_BOLD}Debloat${CLR_RESET}"
+    echo
+    echo -e "  ${CLR_WHITE}[1]${CLR_RESET} Remove all bloatware"
+    echo -e "  ${CLR_WHITE}[2]${CLR_RESET} Interactive (choose packages)"
+    echo -e "  ${CLR_WHITE}[0]${CLR_RESET} Back"
+    echo
+    echo -ne "  Select: "
+    read -r choice
+
+    case "$choice" in
+        1) debloat_run ;;
+        2) debloat_interactive ;;
+        0) return ;;
+        *) print_warn "Invalid option" ;;
+    esac
 }
 
 # Backup submenu
