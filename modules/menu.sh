@@ -24,8 +24,8 @@ menu_main() {
             3) menu_backup ;;
             4) menu_debloat ;;
             5) menu_optimize ;;
-            6) menu_not_implemented "Restore" ;;
-            7) menu_not_implemented "Generate Report" ;;
+            6) restore_packages ;;
+            7) report_generate ;;
             0) menu_exit ;;
             *) print_warn "Invalid option" ;;
         esac
